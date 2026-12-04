@@ -9,6 +9,8 @@ HEADLINE = "Crypto Officially Dead; Man Who Bought Dogecoin at 70 Cents Finally 
 
 
 def main() -> None:
+    if not isinstance(HEADLINE, str) or not HEADLINE.strip() or not 1 <= len(HEADLINE) <= 200:
+        raise ValueError("HEADLINE must be a non-empty string of 1-200 characters")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
